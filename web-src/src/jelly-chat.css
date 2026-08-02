@@ -209,15 +209,14 @@
     background: rgba(255, 255, 255, 0.12);
 }
 
-html.syncplay-chat-pushed .videoOsdBottom,
-html.jellychat-mobile-docked .videoOsdBottom
-{
-    margin: 0 !important;
-}
-
-
 @media (max-width: 1024px) and (orientation: portrait)
 {
+    html.syncplay-chat-pushed .videoOsdBottom,
+    html.jellychat-mobile-docked .videoOsdBottom
+    {
+        margin: 0 !important;
+    }
+
     html.jellychat-mobile-docked .skinHeader,
     html.jellychat-mobile-docked .osdHeader,
     html.jellychat-mobile-docked .mainAnimatedPages,
