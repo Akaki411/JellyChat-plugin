@@ -3,11 +3,13 @@ import { logDebug } from '../lib/api.js';
 import { isCurrentUserInSyncPlayGroup } from '../lib/presence.js';
 
 const REFRESH_INTERVAL_MS = 5000;
+const MISS_THRESHOLD = 3;
 
 export const useSyncPlayPresence = (forceShow = false) =>
 {
     const [inGroup, setInGroup] = useState(forceShow)
     const refreshInProgress = useRef(false)
+    const missesRef = useRef(0)
 
     useEffect(() =>
     {
@@ -27,9 +29,17 @@ export const useSyncPlayPresence = (forceShow = false) =>
             try
             {
                 const result = await isCurrentUserInSyncPlayGroup()
-                if (!cancelled)
+                if (cancelled) return
+
+                if (result)
                 {
-                    setInGroup(result)
+                    missesRef.current = 0
+                    setInGroup(true)
+                }
+                else
+                {
+                    missesRef.current += 1
+                    if (missesRef.current >= MISS_THRESHOLD) setInGroup(false)
                 }
             }
             catch (err)

@@ -315,11 +315,16 @@ body.syncplay-chat-dragging .floating-chat__header
     }
 }
 
-@media (max-width: 1024px)
+@media (max-width: 1024px) and (orientation: portrait)
 {
+    html.jellychat-mobile-docked
+    {
+        --jellychat-video-h: calc(100vh / 3);
+    }
+
     .floating-chat
     {
-        inset: var(--jellychat-video-h) 0 0 0; !important;
+        inset: var(--jellychat-video-h) 0 var(--jellychat-kb, 0px) 0 !important;
         width: 100vw;
         max-width: 100vw;
         height: auto;
@@ -327,6 +332,7 @@ body.syncplay-chat-dragging .floating-chat__header
         padding: 0.35rem 0.6rem 0.6rem;
         border-radius: 0;
         background: #050505;
+        transition: bottom 0.18s ease;
     }
 
     .floating-chat__header
@@ -344,4 +350,5 @@ body.syncplay-chat-dragging .floating-chat__header
     {
         max-width: 86%;
     }
+
 }

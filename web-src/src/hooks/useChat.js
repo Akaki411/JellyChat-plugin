@@ -32,7 +32,7 @@ const seedMessages = () =>
 
 const ECHO_WINDOW_MS = 15000
 
-export const useChat = ({ mock = false } = {}) =>
+export const useChat = ({ mock = false, hidden = false } = {}) =>
 {
     const [messages, setMessages] = useState(() => (mock ? seedMessages() : []))
     const [replyingTo, setReplyingTo] = useState(null)
@@ -40,6 +40,8 @@ export const useChat = ({ mock = false } = {}) =>
     const selfNameRef = useRef(selfName)
     selfNameRef.current = selfName
     const recentSentRef = useRef([])
+    const hiddenRef = useRef(hidden)
+    hiddenRef.current = hidden
 
     const consumeOwnEcho = useCallback((text) =>
     {
@@ -96,6 +98,8 @@ export const useChat = ({ mock = false } = {}) =>
         {
             if (consumeOwnEcho(text)) return
             pushMessage({ id: nextId(), author, text, self: false, ts: Date.now(), replyTo: replyTo })
+        }, {
+            suppressToast: () => !hiddenRef.current
         })
 
         return unsubscribe

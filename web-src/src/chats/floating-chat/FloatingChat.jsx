@@ -6,6 +6,7 @@ import { EmojiKeyboard } from '../../components/EmojiKeyboard.jsx'
 import { useComposer } from '../../hooks/useComposer.js'
 import { useAutoScroll } from '../../hooks/useAutoScroll.js'
 import { useSwipeReply } from '../../hooks/useSwipeReply.js'
+import { useKeyboardInset } from '../../hooks/useKeyboardInset.js'
 import './floating-chat.css'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
@@ -20,6 +21,7 @@ export const FloatingChat = ({ chat, variants, currentVariant, onSelectVariant, 
     const dragRef = useRef(null)
     const composer = useComposer({ onSend: sendMessage })
     const scrollRef = useAutoScroll(messages)
+    useKeyboardInset()
 
     const handleReply = (message) =>
     {
@@ -78,10 +80,10 @@ export const FloatingChat = ({ chat, variants, currentVariant, onSelectVariant, 
         document.body.classList.add('syncplay-chat-dragging')
     }
 
-    const handleEmojiPick = (emoji) =>
+    const handleEmojiPick = (emoji, isOpen) =>
     {
         composer.insertEmoji(emoji)
-        setEmojiOpen(emoji !== "")
+        setEmojiOpen(isOpen)
     }
 
     return (

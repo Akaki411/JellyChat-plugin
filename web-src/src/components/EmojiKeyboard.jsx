@@ -11,29 +11,27 @@ export const EmojiKeyboard = ({
     const category = EMOJI_CATEGORIES.find((item) => item.id === activeCategory) || EMOJI_CATEGORIES[0]
 
     return (
-        <div className="syncplay-emoji" style={{background: bgColor}} role="dialog" aria-label={t('emoji.keyboard')} onMouseLeave={() => {onPick("")}}>
+        <div className="syncplay-emoji" style={{background: bgColor}} role="dialog" aria-label={t('emoji.keyboard')} onMouseLeave={() => {onPick("", false)}}>
             <div className="syncplay-emoji__tabs">
                 {EMOJI_CATEGORIES.map((item) => (
-                    <button
+                    <div
                         key={item.id}
-                        type="button"
                         className={item.id === activeCategory ? 'syncplay-emoji__tab syncplay-emoji__tab--active' : 'syncplay-emoji__tab'}
                         onClick={() => setActiveCategory(item.id)}
                     >
                         {item.tab}
-                    </button>
+                    </div>
                 ))}
             </div>
             <div className="syncplay-emoji__grid">
                 {category.emojis.map((emoji, index) => (
-                    <button
+                    <div
                         key={`${category.id}-${index}`}
-                        type="button"
                         className="syncplay-emoji__item"
-                        onClick={() => onPick(emoji)}
+                        onClick={() => onPick(emoji, true)}
                     >
                         {emoji}
-                    </button>
+                    </div>
                 ))}
             </div>
         </div>

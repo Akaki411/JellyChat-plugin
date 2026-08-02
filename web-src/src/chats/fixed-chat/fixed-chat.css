@@ -73,6 +73,13 @@
     padding: 0.75rem 0.6rem;
 }
 
+/* Stack messages from the bottom up so new ones appear at the bottom and
+   older ones scroll upward, matching the floating chat. */
+.fixed-chat__messages > :first-child
+{
+    margin-top: auto;
+}
+
 .fixed-chat__msg
 {
     position: relative;
@@ -441,8 +448,12 @@ body.syncplay-chat-resizing
 }
 
 
-@media (max-width: 1024px)
+@media (max-width: 1024px) and (orientation: portrait)
 {
+    html.jellychat-mobile-docked
+    {
+        --jellychat-video-h: calc(100vh / 3);
+    }
     .fixed-chat
     {
         top: var(--jellychat-video-h);
@@ -456,6 +467,7 @@ body.syncplay-chat-resizing
         border-top: 1px solid #FFFFFF14;
         border-radius: 0;
         box-shadow: 0 -8px 24px #00000059;
+        transition: bottom 0.18s ease;
     }
 
     .fixed-chat__header

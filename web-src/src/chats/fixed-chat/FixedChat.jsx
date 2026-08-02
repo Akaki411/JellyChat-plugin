@@ -6,6 +6,7 @@ import { EmojiKeyboard } from '../../components/EmojiKeyboard.jsx'
 import { useComposer } from '../../hooks/useComposer.js'
 import { useAutoScroll } from '../../hooks/useAutoScroll.js'
 import { useSwipeReply } from '../../hooks/useSwipeReply.js'
+import { useKeyboardInset } from '../../hooks/useKeyboardInset.js'
 import { getNickColor } from '../../lib/colors.js'
 import './fixed-chat.css'
 
@@ -30,6 +31,7 @@ export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onC
     const composer = useComposer({onSend: sendMessage})
     const scrollRef = useAutoScroll(messages)
     const draggingRef = useRef(false)
+    useKeyboardInset()
 
     const handleReply = (message) =>
     {
@@ -90,10 +92,10 @@ export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onC
         document.body.classList.add('syncplay-chat-resizing')
     }
 
-    const handleEmojiPick = (emoji) =>
+    const handleEmojiPick = (emoji, setOpen) =>
     {
         composer.insertEmoji(emoji)
-        setEmojiOpen(emoji !== "")
+        setEmojiOpen(setOpen)
     }
 
     const handleSchemeSelect = (id) =>
@@ -184,7 +186,7 @@ export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onC
                 )}
 
                 <div className="fixed-chat__input-row">
-                    <div className="fixed-chat__icon-btn" aria-label={t('actions.emoji')} title={t('actions.emoji')} onClick={() => setEmojiOpen((prev) => !prev)}>
+                    <div className="fixed-chat__icon-btn" aria-label={t('actions.emoji')} title={t('actions.emoji')} onClick={() => {if(!emojiOpen) {setEmojiOpen(true)}}}>
                         <IconMoodSmile size={20} />
                     </div>
                     <textarea

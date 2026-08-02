@@ -127,10 +127,12 @@ const suppressChatToast = (rawLine) =>
     window.setTimeout(() => suppressedLines.delete(rawLine), TOAST_MATCH_WINDOW_MS)
 }
 
-export const subscribeIncoming = (onMessage) =>
+export const subscribeIncoming = (onMessage, options = {}) =>
 {
     let socket = null
     let pollId = 0
+
+    const shouldSuppressToast = typeof options.suppressToast === 'function' ? options.suppressToast : () => true
 
     const handleEvent = (event) =>
     {
@@ -140,7 +142,7 @@ export const subscribeIncoming = (onMessage) =>
             const message = extractDisplayMessage(payload)
             if (!message || !message.text) return
 
-            suppressChatToast(message.raw)
+            if (shouldSuppressToast()) suppressChatToast(message.raw)
             onMessage({ author: message.author, text: message.text, replyTo: message.replyTo })
         }
         catch (err)
