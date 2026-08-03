@@ -9,6 +9,14 @@
         "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyChat-plugin/refs/heads/master/assets/preview.png",
         "versions": [
             {
+                "changelog": "Fix:\n\n- Improved UX\n- Fixed bugs on the mobile version\n- Integration with the abyss theme has been performed",
+                "targetAbi": "10.11.0.0",
+                "version": "1.1.2.0",
+                "sourceUrl": "https://github.com/Akaki411/JellyChat-plugin/releases/download/ver1.1.2.0/JellyChat-1.1.2.0.zip",
+                "checksum": "1DBCC70AD1A4B3307FF9DC443F43C050",
+                "timestamp": "2026-06-29T00:00:00"
+            },
+            {
                 "changelog": "Fix:\n\nFixed the issue of sending replies to messages to other users of the room.\nFeatures:\nAdded support for the mobile interface\nAdded swipe message gesture for quick response\nMinor interface improvements",
                 "targetAbi": "10.11.0.0",
                 "version": "1.1.1.0",
