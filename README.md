@@ -8,7 +8,7 @@
 
 **JellyChat** is a [Jellyfin](https://jellyfin.org/) plugin that adds a lightweight, local chat to your **SyncPlay** rooms.
 
-![JellyChat demo](assets/preview.png)
+![JellyChat demo](assets/preview.gif)
 
 ---
 
