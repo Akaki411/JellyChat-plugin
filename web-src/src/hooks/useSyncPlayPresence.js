@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { logDebug } from '../lib/api.js';
 import { isCurrentUserInSyncPlayGroup } from '../lib/presence.js';
+import { subscribeSyncPlayPresence } from '../lib/syncplay-events.js';
 
-const REFRESH_INTERVAL_MS = 5000;
-const MISS_THRESHOLD = 3;
+const CONFIRM_LEAVE_DELAY_MS = 3000;
+
+const delay = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms))
 
 export const useSyncPlayPresence = (forceShow = false) =>
 {
     const [inGroup, setInGroup] = useState(forceShow)
-    const refreshInProgress = useRef(false)
-    const missesRef = useRef(0)
+    const inGroupRef = useRef(forceShow)
+    inGroupRef.current = inGroup
+    const reconcileInProgress = useRef(false)
 
     useEffect(() =>
     {
@@ -21,55 +24,65 @@ export const useSyncPlayPresence = (forceShow = false) =>
 
         let cancelled = false
 
-        const refresh = async () =>
+        const apply = (value) =>
         {
-            if (refreshInProgress.current) return
+            if (cancelled) return
+            inGroupRef.current = value
+            setInGroup(value)
+        }
 
-            refreshInProgress.current = true
+        const reconcile = async () =>
+        {
+            if (reconcileInProgress.current) return
+
+            reconcileInProgress.current = true
             try
             {
-                const result = await isCurrentUserInSyncPlayGroup()
+                let result = await isCurrentUserInSyncPlayGroup()
                 if (cancelled) return
 
-                if (result)
+                if (!result && inGroupRef.current)
                 {
-                    missesRef.current = 0
-                    setInGroup(true)
+                    await delay(CONFIRM_LEAVE_DELAY_MS)
+                    if (cancelled) return
+                    result = await isCurrentUserInSyncPlayGroup()
+                    if (cancelled) return
                 }
-                else
-                {
-                    missesRef.current += 1
-                    if (missesRef.current >= MISS_THRESHOLD) setInGroup(false)
-                }
+
+                apply(Boolean(result))
             }
             catch (err)
             {
-                logDebug('Failed to refresh SyncPlay state', err)
+                logDebug('Failed to reconcile SyncPlay state', err)
             }
             finally
             {
-                refreshInProgress.current = false
+                reconcileInProgress.current = false
             }
         }
 
-        const refreshOnVisible = () =>
+        const reconcileOnVisible = () =>
         {
-            if (!document.hidden)
-            {
-                refresh()
-            }
-        };
+            if (!document.hidden) reconcile()
+        }
 
-        refresh()
-        const intervalId = window.setInterval(refresh, REFRESH_INTERVAL_MS)
-        window.addEventListener('focus', refresh)
-        document.addEventListener('visibilitychange', refreshOnVisible)
+        reconcile()
 
-        return () => {
+        const unsubscribe = subscribeSyncPlayPresence({
+            onIn: () => apply(true),
+            onOut: () => apply(false),
+            onReconnect: reconcile
+        })
+
+        window.addEventListener('focus', reconcile)
+        document.addEventListener('visibilitychange', reconcileOnVisible)
+
+        return () =>
+        {
             cancelled = true
-            window.clearInterval(intervalId)
-            window.removeEventListener('focus', refresh)
-            document.removeEventListener('visibilitychange', refreshOnVisible)
+            unsubscribe()
+            window.removeEventListener('focus', reconcile)
+            document.removeEventListener('visibilitychange', reconcileOnVisible)
         }
     }, [forceShow])
 

@@ -1,15 +1,8 @@
 import { logDebug } from './api.js'
+import { onWebSocketMessage } from './socket.js'
 
 const CHAT_HEADER = 'SyncPlay Chat'
 const TOAST_MATCH_WINDOW_MS = 8000
-
-const findWebSocket = () =>
-{
-    const client = window.ApiClient
-    if (!client) return null
-
-    return client._webSocket || client.webSocket || (client._serverInfo && client._serverInfo.webSocket) || null
-}
 
 const parseReplyTo = (value) =>
 {
@@ -129,9 +122,6 @@ const suppressChatToast = (rawLine) =>
 
 export const subscribeIncoming = (onMessage, options = {}) =>
 {
-    let socket = null
-    let pollId = 0
-
     const shouldSuppressToast = typeof options.suppressToast === 'function' ? options.suppressToast : () => true
 
     const handleEvent = (event) =>
@@ -151,25 +141,5 @@ export const subscribeIncoming = (onMessage, options = {}) =>
         }
     }
 
-    const attach = () =>
-    {
-        const candidate = findWebSocket()
-        if (!candidate || candidate === socket) return
-
-        socket = candidate
-        socket.addEventListener('message', handleEvent)
-        logDebug('SyncPlay chat incoming listener attached')
-    }
-
-    attach()
-    if (!socket)
-    {
-        pollId = window.setInterval(attach, 2000)
-    }
-
-    return () =>
-    {
-        if (pollId) window.clearInterval(pollId)
-        if (socket) socket.removeEventListener('message', handleEvent)
-    }
+    return onWebSocketMessage(handleEvent)
 }
