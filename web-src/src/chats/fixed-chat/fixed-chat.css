@@ -433,6 +433,12 @@ html.syncplay-chat-pushed .upNextContainer
     right: auto !important;
 }
 
+html[data-jellychat-type="fixed"].syncplay-chat-pushed .videoOsdBottom,
+html[data-jellychat-type="fixed"].jellychat-mobile-docked .videoOsdBottom
+{
+    margin: 0 !important;
+}
+
 body.syncplay-chat-resizing
 {
     cursor: ew-resize !important;
@@ -454,6 +460,7 @@ body.syncplay-chat-resizing
     {
         --jellychat-video-h: calc(100vh / 3);
     }
+
     .fixed-chat
     {
         top: var(--jellychat-video-h);

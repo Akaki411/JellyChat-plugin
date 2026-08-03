@@ -33,7 +33,12 @@ export const FloatingChat = ({ chat, variants, currentVariant, onSelectVariant, 
     {
         const root = document.documentElement
         root.classList.add('jellychat-mobile-docked')
-        return () => root.classList.remove('jellychat-mobile-docked')
+        root.dataset.jellychatType = 'floating'
+        return () =>
+        {
+            root.classList.remove('jellychat-mobile-docked')
+            delete root.dataset.jellychatType
+        }
     }, [])
 
     useEffect(() =>

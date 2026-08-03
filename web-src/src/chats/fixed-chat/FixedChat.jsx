@@ -46,6 +46,12 @@ export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onC
 
     useEffect(() =>
     {
+        document.documentElement.dataset.jellychatType = 'fixed'
+        return () => { delete document.documentElement.dataset.jellychatType }
+    }, [])
+
+    useEffect(() =>
+    {
         const root = document.documentElement
         root.style.setProperty('--syncplay-chat-width', `${width}px`)
         root.classList.add('syncplay-chat-pushed')

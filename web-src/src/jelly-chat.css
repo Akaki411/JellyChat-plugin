@@ -211,8 +211,8 @@
 
 @media (max-width: 1024px) and (orientation: portrait)
 {
-    html.syncplay-chat-pushed .videoOsdBottom,
-    html.jellychat-mobile-docked .videoOsdBottom
+    html[data-jellychat-type="fixed"].syncplay-chat-pushed .videoOsdBottom,
+    html[data-jellychat-type="fixed"].jellychat-mobile-docked .videoOsdBottom
     {
         margin: 0 !important;
     }
