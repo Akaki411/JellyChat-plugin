@@ -5,8 +5,8 @@
         "overview": "Adds a convenient local chat for your SyncPlay room",
         "description": "JellyChat is a plugin that adds a lightweight, local chat to your SyncPlay rooms.",
         "owner": "Akaki411",
-        "category": "General",
-        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyChat-plugin/refs/heads/master/assets/preview.png",
+        "category": "Notifications",
+        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyChat-plugin/master/assets/preview.png",
         "versions": [
             {
                 "changelog": "Fix:\n\n- Improved UX\n- Fixed bugs on the mobile version\n- Integration with the abyss theme has been performed",
@@ -31,6 +31,25 @@
                 "sourceUrl": "https://github.com/Akaki411/JellyChat-plugin/releases/download/Release/JellyChat-1.1.0.0.zip",
                 "checksum": "4298CD7F360FA0A1F20B9A3571D4468E",
                 "timestamp": "2026-06-22T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JellyTweaker",
+        "guid": "74c5e8e1-f797-46f6-9062-c6f203582e98",
+        "overview": "Performance optimizer for Jellyfin",
+        "description": "JellyTweaker tunes a Jellyfin server for speed: cache headers for the web client, a micro-cache for public API endpoints, optional hardware-acceleration auto-configuration, and inlining of render-blocking external branding CSS. Cross-platform, every optimization is toggleable.",
+        "owner": "Akaki411",
+        "category": "General",
+        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyTweaker-plugin/master/assets/preview.png",
+        "versions": [
+            {
+                "changelog": "Release",
+                "targetAbi": "10.11.0.0",
+                "version": "1.0.0.0",
+                "sourceUrl": "https://github.com/Akaki411/JellyTweaker-plugin/releases/download/ver1.0.0.0/JellyTweaker-1.0.0.0.zip",
+                "checksum": "78F9F8D95A8E796C4401A3B16A1BDA1D",
+                "timestamp": "2026-08-03T00:00:00"
             }
         ]
     }
