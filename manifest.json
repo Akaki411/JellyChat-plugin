@@ -6,7 +6,7 @@
         "description": "JellyChat is a plugin that adds a lightweight, local chat to your SyncPlay rooms.",
         "owner": "Akaki411",
         "category": "Notifications",
-        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyChat-plugin/master/assets/preview.png",
+        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyChat-plugin/master/assets/preview.webp",
         "versions": [
             {
                 "changelog": "Fix:\n\n- The method of checking the user's presence in the SyncPlay room has been changed. Improved performance",
@@ -49,7 +49,7 @@
         "description": "JellyTweaker tunes a Jellyfin server for speed: cache headers for the web client, a micro-cache for public API endpoints, optional hardware-acceleration auto-configuration, and inlining of render-blocking external branding CSS. Cross-platform, every optimization is toggleable.",
         "owner": "Akaki411",
         "category": "General",
-        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyTweaker-plugin/master/assets/preview.png",
+        "imageUrl": "https://raw.githubusercontent.com/Akaki411/JellyTweaker-plugin/master/assets/preview.webp",
         "versions": [
             {
                 "changelog": "Release",
