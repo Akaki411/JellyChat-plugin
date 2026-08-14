@@ -1,0 +1,322 @@
+/* Voice chat UI — blends with the existing dark chat surfaces, kept compact. */
+
+.jc-mic
+{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.jc-mic__btn,
+.jc-mic__caret,
+.jc-mixer__btn
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: rgba(233, 238, 242, 0.8);
+    cursor: pointer;
+    transition: color 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+}
+
+.jc-mic__btn
+{
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+}
+
+.jc-mic__btn:hover,
+.jc-mixer__btn:hover
+{
+    color: #fff;
+}
+
+.jc-mic__btn--on
+{
+    color: #fff;
+    background: linear-gradient(120deg, #9962BD, #5B9FD6);
+}
+
+.jc-mic__btn--warn
+{
+    color: #e0a03c;
+    opacity: 0.7;
+}
+
+.jc-mic__caret
+{
+    width: 1.1rem;
+    height: 2.1rem;
+    opacity: 0.7;
+}
+
+.jc-mic__caret:hover
+{
+    opacity: 1;
+}
+
+.jc-spin
+{
+    animation: jc-spin 0.9s linear infinite;
+}
+
+@keyframes jc-spin
+{
+    to { transform: rotate(360deg); }
+}
+
+/* Popovers */
+.jc-pop
+{
+    position: absolute;
+    z-index: 1200;
+    width: 15rem;
+    padding: 0.6rem;
+    border-radius: 0.7rem;
+    background: #202020;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: #e9eef2;
+}
+
+.jc-mic__pop
+{
+    bottom: calc(100% + 0.4rem);
+    left: 0;
+}
+
+.jc-mixer__pop
+{
+    top: calc(100% + 0.4rem);
+    right: 0;
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.jc-pop__title
+{
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.jc-pop__group
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.jc-pop__label
+{
+    font-size: 0.76rem;
+    opacity: 0.75;
+}
+
+.jc-pop__select
+{
+    width: 100%;
+    padding: 0.35rem 0.4rem;
+    border-radius: 0.4rem;
+    background: #292929;
+    color: #e9eef2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.jc-pop__check
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.jc-pop__leave
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: rgba(220, 70, 70, 0.16);
+    color: #ff8a8a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+}
+
+.jc-pop__leave:hover
+{
+    background: rgba(220, 70, 70, 0.28);
+}
+
+/* Volume control with signal meter behind the slider (Discord-style) */
+.jc-vol
+{
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 1.4rem;
+}
+
+.jc-vol input[type='range']
+{
+    position: relative;
+    width: 100%;
+    margin: 0;
+    background: transparent;
+    z-index: 2;
+    accent-color: #5B9FD6;
+    cursor: pointer;
+}
+
+.jc-vol input[type='range']:disabled
+{
+    opacity: 0.5;
+    cursor: default;
+}
+
+.jc-meter
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 0.35rem;
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.jc-meter__fill
+{
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #4fae6c, #d7d24f 70%, #e0623c);
+    transition: transform 0.06s linear;
+}
+
+/* Mixer */
+.jc-mixer
+{
+    position: relative;
+    display: inline-flex;
+}
+
+.jc-mixer__btn
+{
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+.jc-mixer__count
+{
+    position: absolute;
+    top: -0.1rem;
+    right: -0.1rem;
+    min-width: 0.95rem;
+    height: 0.95rem;
+    padding: 0 0.2rem;
+    border-radius: 0.5rem;
+    background: #5B9FD6;
+    color: #fff;
+    font-size: 0.62rem;
+    line-height: 0.95rem;
+    text-align: center;
+}
+
+.jc-mixer__empty
+{
+    font-size: 0.8rem;
+    opacity: 0.6;
+    padding: 0.3rem 0;
+}
+
+.jc-mixer__row
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.35rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.jc-mixer__row:first-of-type
+{
+    border-top: none;
+}
+
+.jc-mixer__head
+{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.jc-mixer__name
+{
+    flex: 1 1 auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.jc-mixer__mute
+{
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(233, 238, 242, 0.75);
+    cursor: pointer;
+}
+
+.jc-mixer__mute:hover
+{
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Speaking dot */
+.jc-dot
+{
+    flex: 0 0 auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: background 0.1s ease, box-shadow 0.1s ease;
+}
+
+.jc-dot--on
+{
+    background: #4fae6c;
+    box-shadow: 0 0 0 3px rgba(79, 174, 108, 0.25);
+}

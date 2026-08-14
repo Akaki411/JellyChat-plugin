@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>JellyChat</title>
+</head>
+<body>
+<div id="JellyChatConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+     data-controller="__plugin/JellyChatConfigPage.js">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="JellyChatConfigForm" style="margin: 0 auto;">
+                <h2 data-i18n="voice.title">JellyChat Settings</h2>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="EnableVoiceChat" />
+                        <span data-i18n="voice.enable">Enable voice chat</span>
+                    </label>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="WebRtcPort" data-i18n="voice.port">Voice port</label>
+                    <input is="emby-input" type="number" id="WebRtcPort" min="1" max="65535" step="1" />
+                    <div class="fieldDescription" data-i18n="voice.portDesc">
+                        Open this port on your firewall. Default: 10443.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="AnnouncedIp" data-i18n="voice.announcedIp">Public address</label>
+                    <input is="emby-input" type="text" id="AnnouncedIp" />
+                    <div class="fieldDescription" data-i18n="voice.announcedIpDesc">
+                        Only if voice will not connect: your server public IP. Usually leave empty.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StunServer" data-i18n="voice.stun">STUN server</label>
+                    <input is="emby-input" type="text" id="StunServer" />
+                    <div class="fieldDescription" data-i18n="voice.stunDesc">
+                        Helps devices find each other. Leave the default.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="OpusBitrate" data-i18n="voice.bitrate">Sound quality</label>
+                    <input is="emby-input" type="number" id="OpusBitrate" min="6000" max="128000" step="1000" />
+                    <div class="fieldDescription" data-i18n="voice.bitrateDesc">
+                        Higher is clearer but uses more data. Default: 24000.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="MaxParticipants" data-i18n="voice.maxParticipants">Max people</label>
+                    <input is="emby-input" type="number" id="MaxParticipants" min="2" max="50" step="1" />
+                    <div class="fieldDescription" data-i18n="voice.maxParticipantsDesc">
+                        How many can talk at once.
+                    </div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="UseVad" />
+                        <span data-i18n="voice.useVad">Send audio only while talking</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription" data-i18n="voice.useVadDesc">
+                        Skips silence to save data. Recommended.
+                    </div>
+                </div>
+
+                <div class="selectContainer">
+                    <label class="selectLabel" for="VadProvider" data-i18n="voice.vadProvider">Processing device</label>
+                    <select is="emby-select" id="VadProvider">
+                        <option value="0" data-i18n="voice.providerCpu">CPU (recommended)</option>
+                        <option value="1" data-i18n="voice.providerDirectMl">GPU — Windows</option>
+                        <option value="2" data-i18n="voice.providerCuda">GPU — NVIDIA</option>
+                    </select>
+                    <div class="fieldDescription" data-i18n="voice.vadProviderDesc">
+                        Leave on CPU unless you know you need a GPU.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="VadThreshold" data-i18n="voice.threshold">Sensitivity</label>
+                    <input is="emby-input" type="number" id="VadThreshold" min="0" max="1" step="0.05" />
+                    <div class="fieldDescription" data-i18n="voice.thresholdDesc">
+                        0 to 1. Higher ignores quiet sounds. Default: 0.5.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="VadMinSpeechMs" data-i18n="voice.minSpeech">Start delay (ms)</label>
+                    <input is="emby-input" type="number" id="VadMinSpeechMs" min="0" max="2000" step="10" />
+                    <div class="fieldDescription" data-i18n="voice.minSpeechDesc">
+                        Wait before sending starts. Default: 100.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="VadHangoverMs" data-i18n="voice.hangover">Stop delay (ms)</label>
+                    <input is="emby-input" type="number" id="VadHangoverMs" min="0" max="3000" step="10" />
+                    <div class="fieldDescription" data-i18n="voice.hangoverDesc">
+                        Keep sending a moment after you stop, so pauses are not cut. Default: 300.
+                    </div>
+                </div>
+
+                <div>
+                    <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                        <span data-i18n="common.save">Save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (() => {
+            const pluginId = 'd3e50ec8-d597-488a-828f-db31d69c095a'
+
+            const I18N = {
+                en: {
+                    'voice.title': 'JellyChat Settings',
+                    'voice.enable': 'Enable voice chat',
+                    'voice.enableDesc': 'Adds a microphone button to the chat.',
+                    'voice.port': 'Voice port',
+                    'voice.portDesc': 'Open this port on your firewall. Default: 10443.',
+                    'voice.announcedIp': 'Public address',
+                    'voice.announcedIpDesc': 'Only if voice will not connect: your server public IP. Usually leave empty.',
+                    'voice.stun': 'STUN server',
+                    'voice.stunDesc': 'Helps devices find each other. Leave the default.',
+                    'voice.bitrate': 'Sound quality',
+                    'voice.bitrateDesc': 'Higher is clearer but uses more data. Default: 24000.',
+                    'voice.maxParticipants': 'Max people',
+                    'voice.maxParticipantsDesc': 'How many can talk at once.',
+                    'voice.useVad': 'Send audio only while talking',
+                    'voice.useVadDesc': 'Skips silence to save data. Recommended.',
+                    'voice.vadProvider': 'Processing device',
+                    'voice.providerCpu': 'CPU (recommended)',
+                    'voice.providerDirectMl': 'GPU — Windows',
+                    'voice.providerCuda': 'GPU — NVIDIA',
+                    'voice.vadProviderDesc': 'Leave on CPU unless you know you need a GPU.',
+                    'voice.threshold': 'Sensitivity',
+                    'voice.thresholdDesc': '0 to 1. Higher ignores quiet sounds. Default: 0.5.',
+                    'voice.minSpeech': 'Start delay (ms)',
+                    'voice.minSpeechDesc': 'Wait before sending starts. Default: 100.',
+                    'voice.hangover': 'Stop delay (ms)',
+                    'voice.hangoverDesc': 'Keep sending a moment after you stop, so pauses are not cut. Default: 300.',
+                    'common.save': 'Save'
+                },
+                ru: {
+                    'voice.title': 'JellyChat Settings',
+                    'voice.enable': 'Включить голосовой чат',
+                    'voice.enableDesc': 'Добавляет кнопку микрофона в чат',
+                    'voice.port': 'Порт',
+                    'voice.portDesc': 'Порт WebRTC сервера',
+                    'voice.announcedIp': 'Публичный адрес',
+                    'voice.announcedIpDesc': 'Публичный IP сервера. Если все работает - оставьте пустым',
+                    'voice.stun': 'STUN-сервер',
+                    'voice.stunDesc': 'Помогает соединять устройства с динамическим IP между друг другом',
+                    'voice.bitrate': 'Частота дискретизации',
+                    'voice.bitrateDesc': 'Чем выше, тем лучше качество звука, и выше нагрузка на сеть',
+                    'voice.maxParticipants': 'Кол-во пользователей',
+                    'voice.maxParticipantsDesc': 'Максимальное количество пользователей в канале',
+                    'voice.useVad': 'Распознавание голоса',
+                    'voice.useVadDesc': 'Пропускать тишину и передавать только голос. Рекомендуется для экономии трафика и удаления шумов',
+                    'voice.vadProvider': 'Технология обработки',
+                    'voice.providerCpu': 'CPU - default',
+                    'voice.providerDirectMl': 'GPU - DirectML',
+                    'voice.providerCuda': 'GPU - CUDA',
+                    'voice.vadProviderDesc': 'Устройство обработки распознавания речи. GPU - высокая скорость, CPU - стабильность и совместимость',
+                    'voice.threshold': 'Чувствительность',
+                    'voice.thresholdDesc': 'Порог уверенности обнаружения голоса. Слишком низкий - будет пропускать шум, слишком высокий - не будет пропускать голос',
+                    'voice.minSpeech': 'Задержка старта',
+                    'voice.minSpeechDesc': 'Пауза между нажатием на кнопку и началом передачи',
+                    'voice.hangover': 'Задержка стопа',
+                    'voice.hangoverDesc': 'Пауза между нажатием на кнопку и окончанием передачи',
+                    'common.save': 'Сохранить'
+                }
+            }
+
+            const detectLang = () => 
+            {
+                let raw = ''
+                try 
+                {
+                    for (let i = 0; i < localStorage.length; i++) 
+                    {
+                        const key = localStorage.key(i);
+                        if (key && /-language$/i.test(key)) 
+                        { 
+                            raw = localStorage.getItem(key) || ''
+                            break
+                        }
+                    }
+                } catch (e) {}
+                
+                if (!raw && navigator.language) 
+                { 
+                    raw = navigator.language
+                }
+                return String(raw || 'en').toLowerCase().split('-')[0]
+            }
+
+            const t = (lang, key) => 
+            {
+                const table = I18N[lang] || I18N.en
+                if (table[key] != null) return table[key]
+                return I18N.en[key] != null ? I18N.en[key] : key
+            }
+
+            const localize = page => 
+            {
+                const lang = detectLang()
+                const nodes = page.querySelectorAll('[data-i18n]')
+                for (let i = 0; i < nodes.length; i++) 
+                {
+                    nodes[i].textContent = t(lang, nodes[i].getAttribute('data-i18n'))
+                }
+                document.title = t(lang, 'voice.title')
+            }
+
+            const loadConfig = page => 
+            {
+                ApiClient.getPluginConfiguration(pluginId).then(config => {
+                    page.querySelector('#EnableVoiceChat').checked = !!config.EnableVoiceChat
+                    page.querySelector('#WebRtcPort').value = config.WebRtcPort != null ? config.WebRtcPort : 10443
+                    page.querySelector('#AnnouncedIp').value = config.AnnouncedIp || ''
+                    page.querySelector('#StunServer').value = config.StunServer || ''
+                    page.querySelector('#OpusBitrate').value = config.OpusBitrate != null ? config.OpusBitrate : 24000
+                    page.querySelector('#MaxParticipants').value = config.MaxParticipants != null ? config.MaxParticipants : 10
+                    page.querySelector('#UseVad').checked = config.UseVad != null ? !!config.UseVad : true
+                    page.querySelector('#VadProvider').value = String(config.VadProvider != null ? config.VadProvider : 0)
+                    page.querySelector('#VadThreshold').value = config.VadThreshold != null ? config.VadThreshold : 0.5
+                    page.querySelector('#VadMinSpeechMs').value = config.VadMinSpeechMs != null ? config.VadMinSpeechMs : 100
+                    page.querySelector('#VadHangoverMs').value = config.VadHangoverMs != null ? config.VadHangoverMs : 300
+                    Dashboard.hideLoadingMsg()
+                })
+            }
+
+            const saveConfig = page => 
+            {
+                Dashboard.showLoadingMsg()
+                ApiClient.getPluginConfiguration(pluginId).then(config => {
+                    config.EnableVoiceChat = page.querySelector('#EnableVoiceChat').checked
+                    config.WebRtcPort = parseInt(page.querySelector('#WebRtcPort').value, 10) || 10443
+                    config.AnnouncedIp = page.querySelector('#AnnouncedIp').value.trim()
+                    config.StunServer = page.querySelector('#StunServer').value.trim()
+                    config.OpusBitrate = parseInt(page.querySelector('#OpusBitrate').value, 10) || 24000
+                    config.MaxParticipants = parseInt(page.querySelector('#MaxParticipants').value, 10) || 10
+                    config.UseVad = page.querySelector('#UseVad').checked
+                    config.VadProvider = parseInt(page.querySelector('#VadProvider').value, 10) || 0
+                    config.VadThreshold = parseFloat(page.querySelector('#VadThreshold').value) || 0.5
+                    config.VadMinSpeechMs = parseInt(page.querySelector('#VadMinSpeechMs').value, 10) || 0
+                    config.VadHangoverMs = parseInt(page.querySelector('#VadHangoverMs').value, 10) || 0
+                    ApiClient.updatePluginConfiguration(pluginId, config).then(result => {
+                        Dashboard.processPluginConfigurationUpdateResult(result)
+                    })
+                })
+            }
+
+            document.querySelector('#JellyChatConfigPage').addEventListener('pageshow', () => {
+                const page = this
+                Dashboard.showLoadingMsg()
+                localize(page)
+                loadConfig(page)
+            })
+
+            document.querySelector('#JellyChatConfigForm').addEventListener('submit', (e) => {
+                saveConfig(document.querySelector('#JellyChatConfigPage'))
+                e.preventDefault()
+                return false
+            })
+
+            if (window.ApiClient) 
+            {
+                const pageEl = document.querySelector('#JellyChatConfigPage')
+                localize(pageEl)
+                loadConfig(pageEl)
+            }
+        })()
+    </script>
+</div>
+</body>
+</html>

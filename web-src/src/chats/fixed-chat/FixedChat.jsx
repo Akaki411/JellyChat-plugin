@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { IconSend, IconMoodSmile, IconArrowBackUp, IconX, IconPalette, IconCheck, IconMinus } from '@tabler/icons-react'
 import { VariantSwitch } from '../../components/VariantSwitch.jsx'
 import { EmojiKeyboard } from '../../components/EmojiKeyboard.jsx'
+import { MicToggle } from '../../components/voice/MicToggle.jsx'
+import { VoiceMixer } from '../../components/voice/VoiceMixer.jsx'
 import { useComposer } from '../../hooks/useComposer.js'
 import { useAutoScroll } from '../../hooks/useAutoScroll.js'
 import { useSwipeReply } from '../../hooks/useSwipeReply.js'
@@ -20,7 +22,7 @@ const SCHEMES = {
     vine:     {accent: '#A82227', input: "linear-gradient(75deg, #211B1D, #201A1C)", background: 'linear-gradient(45deg, #2A191F, #301B22)'}
 }
 
-export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onCollapse }) =>
+export const FixedChat = ({ chat, voice, variants, currentVariant, onSelectVariant, onCollapse }) =>
 {
     const { t } = useTranslation()
     const {messages, sendMessage, replyingTo, setReplyingTo} = chat
@@ -122,6 +124,7 @@ export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onC
 
             <div className="fixed-chat__header">
                 <div className="fixed-chat__header-actions">
+                    <VoiceMixer voice={voice} />
                     <div className="fixed-chat__scheme">
                         <div
                             className="fixed-chat__icon-btn"
@@ -192,6 +195,7 @@ export const FixedChat = ({ chat, variants, currentVariant, onSelectVariant, onC
                 )}
 
                 <div className="fixed-chat__input-row">
+                    <MicToggle voice={voice} />
                     <div className="fixed-chat__icon-btn" aria-label={t('actions.emoji')} title={t('actions.emoji')} onClick={() => {if(!emojiOpen) {setEmojiOpen(true)}}}>
                         <IconMoodSmile size={20} />
                     </div>

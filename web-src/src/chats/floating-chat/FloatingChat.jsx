@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { IconSend, IconMoodSmile, IconArrowBackUp, IconX, IconGripVertical, IconMinus } from '@tabler/icons-react'
 import { VariantSwitch } from '../../components/VariantSwitch.jsx'
 import { EmojiKeyboard } from '../../components/EmojiKeyboard.jsx'
+import { MicToggle } from '../../components/voice/MicToggle.jsx'
+import { VoiceMixer } from '../../components/voice/VoiceMixer.jsx'
 import { useComposer } from '../../hooks/useComposer.js'
 import { useAutoScroll } from '../../hooks/useAutoScroll.js'
 import { useSwipeReply } from '../../hooks/useSwipeReply.js'
@@ -11,7 +13,7 @@ import './floating-chat.css'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
-export const FloatingChat = ({ chat, variants, currentVariant, onSelectVariant, onCollapse }) =>
+export const FloatingChat = ({ chat, voice, variants, currentVariant, onSelectVariant, onCollapse }) =>
 {
     const { t } = useTranslation()
     const { messages, sendMessage, replyingTo, setReplyingTo } = chat
@@ -98,6 +100,7 @@ export const FloatingChat = ({ chat, variants, currentVariant, onSelectVariant, 
                     <IconGripVertical size={16} />
                 </span>
                 <div className="floating-chat__header-actions">
+                    <VoiceMixer voice={voice} />
                     <VariantSwitch variants={variants} current={currentVariant} onSelect={onSelectVariant} blur/>
                     <button
                         type="button"
@@ -142,6 +145,7 @@ export const FloatingChat = ({ chat, variants, currentVariant, onSelectVariant, 
                 )}
 
                 <div className="floating-chat__input-row">
+                    <MicToggle voice={voice} />
                     <button
                         type="button"
                         className="floating-chat__icon-btn"

@@ -8,6 +8,7 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <AnalysisMode>AllEnabledByDefault</AnalysisMode>
     <CodeAnalysisRuleSet>../jellyfin.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
@@ -22,6 +23,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="SIPSorcery" Version="10.0.13" />
+    <PackageReference Include="Concentus" Version="2.2.2" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="SerilogAnalyzer" Version="0.15.0" PrivateAssets="All" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="All" />
     <PackageReference Include="SmartAnalyzers.MultithreadingAnalyzer" Version="1.1.31" PrivateAssets="All" />
@@ -30,6 +37,45 @@
   <ItemGroup>
     <None Remove="web\interface.js" />
     <EmbeddedResource Include="web\interface.js" />
+    <None Remove="configuration\configPage.html" />
+    <EmbeddedResource Include="configuration\configPage.html" />
+    <None Remove="voice\native\onnxruntime-win-x64.dll" />
+    <EmbeddedResource Include="voice\native\onnxruntime-win-x64.dll">
+      <LogicalName>Jellyfin.Plugin.JellyChat.native.onnxruntime.win-x64.dll</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
+
+  <!-- Ship the Silero VAD model as a loose file next to the compiled plugin (it is NOT a
+       managed assembly, so Jellyfin's plugin loader ignores it), copied automatically to
+       the build/publish output. -->
+  <ItemGroup>
+    <Content Include="vad\silero_vad.onnx">
+      <Link>silero_vad.onnx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Jellyfin loads every *.dll in a plugin folder (recursively) as a managed assembly and
+       crashes on native libraries, disabling the plugin. ONNX Runtime's native binaries are
+       provided another way (the win-x64 native is embedded and loaded via a DllImportResolver),
+       so strip the entire runtimes/ tree from the deployable output. -->
+  <Target Name="StripNativeRuntimes" AfterTargets="Build;Publish">
+    <RemoveDir Directories="$(OutDir)runtimes" Condition="Exists('$(OutDir)runtimes')" />
+    <RemoveDir Directories="$(PublishDir)runtimes" Condition="'$(PublishDir)' != '' And Exists('$(PublishDir)runtimes')" />
+  </Target>
+
+  <!-- These assemblies are part of Jellyfin's shared framework. Shipping the plugin's own
+       copies gives types like IServiceCollection a different identity than the host's, which
+       breaks IPluginServiceRegistrator with a TypeLoadException. Never ship them. -->
+  <ItemGroup>
+    <_JellyChatHostProvided Include="Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+    <_JellyChatHostProvided Include="Microsoft.Extensions.Logging.Abstractions.dll" />
+  </ItemGroup>
+
+  <Target Name="StripHostProvidedAssemblies" AfterTargets="Build;Publish">
+    <Delete Files="@(_JellyChatHostProvided->'$(OutDir)%(Identity)')" Condition="Exists('$(OutDir)%(Identity)')" />
+    <Delete Files="@(_JellyChatHostProvided->'$(PublishDir)%(Identity)')" Condition="'$(PublishDir)' != '' And Exists('$(PublishDir)%(Identity)')" />
+  </Target>
 
 </Project>

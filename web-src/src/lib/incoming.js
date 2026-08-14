@@ -109,7 +109,7 @@ const ensureToastObserver = () =>
     toastObserver.observe(document.body, { childList: true, subtree: true })
 }
 
-const suppressChatToast = (rawLine) =>
+export const suppressChatToast = (rawLine) =>
 {
     if (!rawLine) return
 

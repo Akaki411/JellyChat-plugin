@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react'
 import { useSyncPlayPresence } from '../hooks/useSyncPlayPresence.js'
 import { useChat } from '../hooks/useChat.js'
+import { useVoice } from '../hooks/useVoice.js'
 import { useVideoPlayback } from '../hooks/useVideoPlayback.js'
 import { useMediaQuery } from '../hooks/useMediaQuery.js'
 import { ChatLauncher } from './ChatLauncher.jsx'
@@ -25,6 +26,7 @@ export const ChatSwitcher = ({ forceShow = false }) =>
     // full-width chat would cover the browsing UI.
     const locked = !forceShow && mobilePortrait && !playingVideo
     const chat = useChat({ mock: forceShow, hidden: collapsed || locked })
+    const voice = useVoice({ enabled: inGroup })
 
     useEffect(() => {
         localStorage.setItem('is_collapsed', collapsed ? 'true' : 'false')
@@ -42,6 +44,7 @@ export const ChatSwitcher = ({ forceShow = false }) =>
     return (
         <ActiveChat
             chat={chat}
+            voice={voice}
             variants={chats}
             currentVariant={variant}
             onSelectVariant={setVariant}
